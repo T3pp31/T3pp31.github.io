@@ -118,6 +118,7 @@
       'awards.item21': '防衛省サイバーセキュリティコンテスト 10位 588 Team_Ichigaya',
       'awards.item22': 'Kaggle,The Pokémon Company - PTCG AI Battle Challenge Simulation 41st/6807 銀メダル 2026年9月',
       'awards.item23': 'Kaggle,Kaggriculture 26th/10148 金メダル 2026年10月',
+      'awards.item24': 'Kaggle,ARC Prize 2026 - ARC-AGI-3 20th/4923 銀メダル 2026年12月',
 
       'certifications.title': 'Certifications',
       'certifications.item1': 'AWS Certified Solutions Architect - Professional 2025/11/21',
@@ -241,6 +242,7 @@
       'awards.item21': 'MOD Cybersecurity Contest 10th place — 588 Team_Ichigaya',
       'awards.item22': 'Kaggle, The Pokémon Company – PTCG AI Battle Challenge Simulation 41st/6807 Silver — September 2026',
       'awards.item23': 'Kaggle, Kaggriculture 26th/10148 Gold — October 2026',
+      'awards.item24': 'Kaggle, ARC Prize 2026 - ARC-AGI-3 20th/4923 Silver — December 2026',
 
       'certifications.title': 'Certifications',
       'certifications.item1': 'AWS Certified Solutions Architect – Professional — 2025/11/21',
