@@ -70,7 +70,7 @@
       'experience.company4.name': 'N高校',
       'experience.company4.role': 'プログラミングTA',
       'experience.company4.desc': 'インターンシップで，プログラミングTAを行っていました．',
-      'experience.company4.date': '2021.7 - 2022.10',
+      'experience.company4.date': '2021.10 - 2022.5',
 
       'education.title': 'Education',
       'education.school': '中央大学',
@@ -194,7 +194,7 @@
       'experience.company4.name': 'N High School',
       'experience.company4.role': 'Programming Teaching Assistant',
       'experience.company4.desc': 'Served as a programming TA during an internship.',
-      'experience.company4.date': 'Jul 2021 – Oct 2022',
+      'experience.company4.date': 'Oct 2021 – May 2022',
 
       'education.title': 'Education',
       'education.school': 'Chuo University',
