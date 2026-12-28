@@ -7,6 +7,22 @@ import { content, skills } from './content';
 import './styles.css';
 
 const navIds = ['about', 'experience', 'security', 'projects', 'awards'];
+const storageKey = 'portfolio-lang';
+
+function readStoredLanguage() {
+  try {
+    const stored = localStorage.getItem(storageKey);
+    return stored === 'en' || stored === 'ja' ? stored : 'ja';
+  } catch {
+    return 'ja';
+  }
+}
+
+function storeLanguage(lang) {
+  try {
+    localStorage.setItem(storageKey, lang);
+  } catch {}
+}
 
 function Section({ id, eyebrow, title, children, className = '' }) {
   return (
@@ -21,12 +37,12 @@ function Section({ id, eyebrow, title, children, className = '' }) {
 }
 
 function App() {
-  const [lang, setLang] = useState(() => localStorage.getItem('portfolio-lang') || 'ja');
+  const [lang, setLang] = useState(readStoredLanguage);
   const copy = content[lang];
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    localStorage.setItem('portfolio-lang', lang);
+    storeLanguage(lang);
   }, [lang]);
 
   useEffect(() => {
