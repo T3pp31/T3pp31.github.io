@@ -4,13 +4,13 @@
   "serialNumber": "urn:uuid:7f3a9c2e-4b1d-4e8a-9c6f-2d8e1a5b3c7f",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-07-25T00:00:00Z",
+    "timestamp": "2026-12-29T00:00:00Z",
     "tools": {
       "components": [
         {
           "type": "application",
           "name": "hand-maintained-sbom",
-          "version": "1.0.0"
+          "version": "2.0.0"
         }
       ]
     },
@@ -18,8 +18,8 @@
       "type": "application",
       "bom-ref": "pkg:github/T3pp31/T3pp31.github.io@main",
       "name": "T3pp31 Portfolio",
-      "version": "1.0.0",
-      "description": "Static portfolio site hosted on GitHub Pages",
+      "version": "2.0.0",
+      "description": "React portfolio site hosted on GitHub Pages",
       "licenses": [
         {
           "license": {
@@ -42,12 +42,11 @@
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:github/StartBootstrap/startbootstrap-resume@7.0.6",
-      "name": "startbootstrap-resume",
-      "version": "7.0.6",
-      "group": "Start Bootstrap",
-      "description": "Resume theme by Start Bootstrap (vendored in css/styles.css and js/scripts.js)",
-      "purl": "pkg:github/StartBootstrap/startbootstrap-resume@7.0.6",
+      "bom-ref": "pkg:npm/react@19.3.1",
+      "name": "react",
+      "version": "19.3.1",
+      "description": "React UI library bundled into the static production build",
+      "purl": "pkg:npm/react@19.3.1",
       "licenses": [
         {
           "license": {
@@ -58,35 +57,21 @@
       "externalReferences": [
         {
           "type": "website",
-          "url": "https://startbootstrap.com/theme/resume"
+          "url": "https://react.dev/"
         },
         {
           "type": "vcs",
-          "url": "https://github.com/StartBootstrap/startbootstrap-resume"
-        },
-        {
-          "type": "distribution",
-          "url": "https://github.com/StartBootstrap/startbootstrap-resume/blob/v7.0.6/LICENSE"
-        }
-      ],
-      "properties": [
-        {
-          "name": "distribution",
-          "value": "vendored"
-        },
-        {
-          "name": "vendored-in",
-          "value": "css/styles.css,js/scripts.js"
+          "url": "https://github.com/facebook/react"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/bootstrap@5.2.3",
-      "name": "bootstrap",
-      "version": "5.2.3",
-      "description": "Bootstrap CSS framework (CSS vendored in css/styles.css; JS loaded from CDN)",
-      "purl": "pkg:npm/bootstrap@5.2.3",
+      "bom-ref": "pkg:npm/react-dom@19.3.1",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "description": "React DOM renderer bundled into the static production build",
+      "purl": "pkg:npm/react-dom@19.3.1",
       "licenses": [
         {
           "license": {
@@ -97,77 +82,68 @@
       "externalReferences": [
         {
           "type": "website",
-          "url": "https://getbootstrap.com/"
+          "url": "https://react.dev/"
         },
         {
           "type": "vcs",
-          "url": "https://github.com/twbs/bootstrap"
-        },
-        {
-          "type": "distribution",
-          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
-        }
-      ],
-      "properties": [
-        {
-          "name": "distribution",
-          "value": "mixed"
-        },
-        {
-          "name": "css-vendored-in",
-          "value": "css/styles.css"
-        },
-        {
-          "name": "js-cdn-url",
-          "value": "https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+          "url": "https://github.com/facebook/react"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/@fortawesome/fontawesome-free@6.3.0",
-      "name": "@fortawesome/fontawesome-free",
-      "version": "6.3.0",
-      "group": "Font Awesome",
-      "description": "Font Awesome icon library (loaded from CDN)",
-      "purl": "pkg:npm/@fortawesome/fontawesome-free@6.3.0",
+      "bom-ref": "pkg:npm/vite@7.3.8",
+      "name": "vite",
+      "version": "7.3.8",
+      "scope": "excluded",
+      "description": "Build tool used to produce the static production assets",
+      "purl": "pkg:npm/vite@7.3.8",
       "licenses": [
         {
-          "expression": "MIT AND (OFL-1.1 OR CC-BY-4.0)"
+          "license": {
+            "id": "MIT"
+          }
         }
       ],
       "externalReferences": [
         {
           "type": "website",
-          "url": "https://fontawesome.com/"
+          "url": "https://vite.dev/"
         },
         {
           "type": "vcs",
-          "url": "https://github.com/FortAwesome/Font-Awesome"
-        },
-        {
-          "type": "distribution",
-          "url": "https://use.fontawesome.com/releases/v6.3.0/js/all.js"
-        }
-      ],
-      "properties": [
-        {
-          "name": "distribution",
-          "value": "cdn"
-        },
-        {
-          "name": "cdn-url",
-          "value": "https://use.fontawesome.com/releases/v6.3.0/js/all.js"
+          "url": "https://github.com/vitejs/vite"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:generic/google-fonts/inter",
+      "bom-ref": "pkg:npm/%40vitejs/plugin-react@5.2.0",
+      "name": "@vitejs/plugin-react",
+      "version": "5.2.0",
+      "scope": "excluded",
+      "description": "Vite React plugin used during development and production builds",
+      "purl": "pkg:npm/%40vitejs/plugin-react@5.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/vitejs/vite-plugin-react"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "font-inter-google-fonts",
       "name": "Inter",
       "version": "latest",
-      "group": "Google Fonts",
-      "description": "Inter typeface by Rasmus Andersson (loaded from Google Fonts CDN)",
+      "description": "Latin typeface loaded from Google Fonts",
       "licenses": [
         {
           "license": {
@@ -183,30 +159,15 @@
         {
           "type": "vcs",
           "url": "https://github.com/rsms/inter"
-        },
-        {
-          "type": "distribution",
-          "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
-        }
-      ],
-      "properties": [
-        {
-          "name": "distribution",
-          "value": "cdn"
-        },
-        {
-          "name": "referenced-in",
-          "value": "index.html,css/modern.css"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:generic/google-fonts/jetbrains-mono",
-      "name": "JetBrains Mono",
+      "bom-ref": "font-noto-sans-jp-google-fonts",
+      "name": "Noto Sans JP",
       "version": "latest",
-      "group": "Google Fonts",
-      "description": "JetBrains Mono typeface by JetBrains (loaded from Google Fonts CDN)",
+      "description": "Japanese typeface loaded from Google Fonts",
       "licenses": [
         {
           "license": {
@@ -217,25 +178,11 @@
       "externalReferences": [
         {
           "type": "website",
-          "url": "https://fonts.google.com/specimen/JetBrains+Mono"
+          "url": "https://fonts.google.com/noto/specimen/Noto+Sans+JP"
         },
         {
           "type": "vcs",
-          "url": "https://github.com/JetBrains/JetBrainsMono"
-        },
-        {
-          "type": "distribution",
-          "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
-        }
-      ],
-      "properties": [
-        {
-          "name": "distribution",
-          "value": "cdn"
-        },
-        {
-          "name": "referenced-in",
-          "value": "index.html,css/modern.css"
+          "url": "https://github.com/notofonts/noto-cjk"
         }
       ]
     }
@@ -244,17 +191,12 @@
     {
       "ref": "pkg:github/T3pp31/T3pp31.github.io@main",
       "dependsOn": [
-        "pkg:github/StartBootstrap/startbootstrap-resume@7.0.6",
-        "pkg:npm/bootstrap@5.2.3",
-        "pkg:npm/@fortawesome/fontawesome-free@6.3.0",
-        "pkg:generic/google-fonts/inter",
-        "pkg:generic/google-fonts/jetbrains-mono"
-      ]
-    },
-    {
-      "ref": "pkg:github/StartBootstrap/startbootstrap-resume@7.0.6",
-      "dependsOn": [
-        "pkg:npm/bootstrap@5.2.3"
+        "pkg:npm/react@19.3.1",
+        "pkg:npm/react-dom@19.3.1",
+        "pkg:npm/vite@7.3.8",
+        "pkg:npm/%40vitejs/plugin-react@5.2.0",
+        "font-inter-google-fonts",
+        "font-noto-sans-jp-google-fonts"
       ]
     }
   ]
