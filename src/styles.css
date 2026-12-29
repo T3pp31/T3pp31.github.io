@@ -436,6 +436,10 @@ h1 span {
   line-height: 1.8;
 }
 
+.timeline-item p + p {
+  margin-top: 0.65rem;
+}
+
 .education-card {
   display: flex;
   align-items: flex-start;

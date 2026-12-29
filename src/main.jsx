@@ -129,7 +129,9 @@ function App() {
                 <div>
                   <h3>{job.company}</h3>
                   <h4>{job.role}</h4>
-                  {job.desc && <p>{job.desc}</p>}
+                  {(Array.isArray(job.desc) ? job.desc : [job.desc]).filter(Boolean).map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
                 </div>
               </article>
             ))}

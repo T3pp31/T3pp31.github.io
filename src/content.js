@@ -41,7 +41,10 @@ export const content = {
         company: '一般社団法人共同通信社',
         role: '情報技術局',
         date: '2023.4 - 2026.1',
-        desc: '内製開発、AWSを活用した開発、保守運用、外部ベンダとの開発を行ってきました。',
+        desc: [
+          '社内ソフトウェアエンジニアとして、要件定義・設計から実装、運用まで全ライフサイクルを担当しました。内製システム開発、サーバーレスアーキテクチャを含むクラウド移行、Python・Rust・Java・AWSを用いたWeb/自動化ツール開発を主導しました。',
+          '新規技術のPoCとクラウド管理に注力しました。社内GenAIプラットフォームやAPIを構築し、LLMファインチューニングの検証、AI活用ツールの開発を行いました。また、社内での活用推進やワークショップを通じてAIコーディングツールの導入を支援しました。',
+        ],
       },
       {
         company: 'SAgri',
@@ -157,7 +160,10 @@ export const content = {
         company: 'Kyodo News',
         role: 'Information Technology Department',
         date: 'Apr 2023 – Jan 2026',
-        desc: 'Built and maintained in-house systems on AWS and collaborated with external vendors.',
+        desc: [
+          'Worked as an internal software engineer across the full lifecycle—from requirements and design to implementation and operations. Led in-house system development, cloud migrations (including serverless architectures), and web/automation tool development using Python, Rust, Java, and AWS.',
+          'Focused on emerging technology PoCs and cloud administration. Built internal GenAI platforms and APIs, experimented with LLM fine-tuning, and developed AI-powered tools. Also supported the adoption of AI coding tools through internal enablement and workshops.',
+        ],
       },
       {
         company: 'SAgri',
