@@ -82,6 +82,7 @@ function App() {
             <div className="hero-actions">
               <a className="button primary" href="#projects">{copy.ctaPrimary}</a>
               <a className="button secondary" href="https://github.com/T3pp31" target="_blank" rel="noreferrer">{copy.ctaSecondary}</a>
+              <a className="button secondary" href="https://www.kaggle.com/ttyn4519" target="_blank" rel="noreferrer">Kaggle</a>
               <a className="icon-link" href="https://qiita.com/T3pp31" target="_blank" rel="noreferrer" aria-label="Qiita">
                 <img src={qiitaIcon} alt="Qiita" />
               </a>
