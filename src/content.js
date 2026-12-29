@@ -10,6 +10,7 @@ export const content = {
     ctaSecondary: 'GitHub',
     stats: [
       ['16th/7275', 'CASMI 2026 金メダル'],
+      ['26th/10148', 'Kaggriculture 金メダル'],
       ['AWS SAP', 'Solutions Architect Professional'],
       ['CVE', '脆弱性報告・修正'],
     ],
@@ -125,6 +126,7 @@ export const content = {
     ctaSecondary: 'GitHub',
     stats: [
       ['16th/7275', 'CASMI 2026 Gold Medal'],
+      ['26th/10148', 'Kaggriculture Gold Medal'],
       ['AWS SAP', 'Solutions Architect Professional'],
       ['CVE', 'Vulnerability report & fix'],
     ],
