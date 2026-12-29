@@ -29,13 +29,13 @@ export const content = {
         company: '(株)本田技術研究所',
         role: 'SDV研究開発センター',
         date: '2026.4 - 現在',
-        desc: 'ソフトウェアエンジニア、データ解析、予測などの開発を行っています。',
+        desc: 'モビリティ・エネルギー領域における新規サービスの研究開発に取り組み、機械学習モデリング、最適化のプロトタイピング、クラウドアーキテクチャの設計・実装を行っています。また、チーム横断のサイバーセキュリティ施策やGenAIを活用した生産性向上にも貢献しています。',
       },
       {
         company: '本田技研工業(株)',
         role: '四輪開発本部 PU・エネルギーシステム開発統括部',
         date: '2026.2 - 2026.3',
-        desc: '',
+        desc: 'EV関連のエネルギーマネジメントサービスの研究開発に従事し、予測モデルや制御ロジックのプロトタイピング、クラウドインフラの設計・構築を行いました。',
       },
       {
         company: '一般社団法人共同通信社',
@@ -145,13 +145,13 @@ export const content = {
         company: 'Honda R&D Co., Ltd.',
         role: 'SDV Research & Development Center',
         date: 'Apr 2026 – Present',
-        desc: 'Working on software engineering, data analysis, and prediction systems.',
+        desc: 'Working on R&D for new services in the mobility and energy domain, spanning ML modeling, optimization prototyping, and cloud architecture design and implementation. Also contributing to team-wide cybersecurity initiatives and GenAI-driven productivity improvements.',
       },
       {
         company: 'Honda Motor Co., Ltd.',
         role: 'PU & Energy System Development Division',
         date: 'Feb 2026 – Mar 2026',
-        desc: '',
+        desc: 'Engaged in R&D for EV-related energy management services, focusing on prototyping predictive models and control logic, as well as designing and building cloud infrastructure.',
       },
       {
         company: 'Kyodo News',
