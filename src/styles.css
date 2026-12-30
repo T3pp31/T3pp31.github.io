@@ -936,6 +936,10 @@ footer a:hover::after {
     grid-template-columns: 1fr;
   }
 
+  .section {
+    scroll-margin-top: 7.5rem;
+  }
+
   .hero {
     scroll-margin-top: 8.5rem;
     min-height: auto;
