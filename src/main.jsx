@@ -24,10 +24,11 @@ function storeLanguage(lang) {
   } catch {}
 }
 
-function Section({ id, eyebrow, title, children, className = '' }) {
+function Section({ id, eyebrow, command, title, children, className = '' }) {
   return (
     <section id={id} className={`section reveal ${className}`}>
       <div className="section-heading">
+        {command && <span className="command-label">{command}</span>}
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <h2>{title}</h2>
       </div>
@@ -56,6 +57,10 @@ function App() {
 
   return (
     <>
+      <div className="status-bar" aria-hidden="true">
+        <span>PORTFOLIO // UTF-8</span>
+        <span>STATUS: ONLINE</span>
+      </div>
       <header className="site-header">
         <a href="#about" className="brand">T3pp31</a>
         <nav>
@@ -72,6 +77,7 @@ function App() {
       <main>
         <section id="about" className="hero">
           <div className="hero-copy">
+            <p className="terminal-line"><span>$</span> whoami<span className="hero-cursor" aria-hidden="true">█</span></p>
             <p className="eyebrow">{copy.eyebrow}</p>
             <h1>
               Fukutomi <span>Teppei</span>
@@ -109,19 +115,19 @@ function App() {
         </section>
 
         <div className="two-column">
-          <Section id="dreams" title={copy.dreamsTitle}>
+          <Section id="dreams" title={copy.dreamsTitle} command="$ cat dreams.txt">
             <div className="card-list">
               {copy.dreams.map((item) => <p className="glass-card" key={item}>{item}</p>)}
             </div>
           </Section>
-          <Section id="goals" title={copy.goalsTitle}>
+          <Section id="goals" title={copy.goalsTitle} command="$ cat goals.txt">
             <div className="card-list">
               {copy.goals.map((item) => <p className="glass-card accent" key={item}>{item}</p>)}
             </div>
           </Section>
         </div>
 
-        <Section id="experience" title={copy.experienceTitle}>
+        <Section id="experience" title={copy.experienceTitle} command="// experience">
           <div className="timeline">
             {copy.experience.map((job) => (
               <article className="timeline-item" key={`${job.company}-${job.date}`}>
@@ -138,7 +144,7 @@ function App() {
           </div>
         </Section>
 
-        <Section id="education" title={copy.educationTitle}>
+        <Section id="education" title={copy.educationTitle} command="$ cat education.log">
           <div className="glass-card education-card">
             <div>
               <h3>{copy.education.school}</h3>
@@ -149,13 +155,13 @@ function App() {
           </div>
         </Section>
 
-        <Section id="skills" title={copy.skillsTitle} eyebrow={copy.skillsSubtitle}>
+        <Section id="skills" title={copy.skillsTitle} eyebrow={copy.skillsSubtitle} command="$ cat skills.json">
           <div className="skill-cloud">
             {skills.map((skill) => <span key={skill}>{skill}</span>)}
           </div>
         </Section>
 
-        <Section id="libraries" title={copy.librariesTitle}>
+        <Section id="libraries" title={copy.librariesTitle} command="$ ls -la ./oss">
           <p className="section-intro">{copy.librariesIntro}</p>
           <div className="project-grid compact">
             {copy.libraries.map(([name, desc, url]) => (
@@ -168,7 +174,7 @@ function App() {
           </div>
         </Section>
 
-        <Section id="security" title={copy.securityTitle}>
+        <Section id="security" title={copy.securityTitle} command="$ grep CVE ./security.log">
           <p className="section-intro">{copy.securityIntro}</p>
           {cves.map((cve) => (
             <article className="cve-card" key={cve.id}>
@@ -187,7 +193,7 @@ function App() {
           ))}
         </Section>
 
-        <Section id="projects" title={copy.projectsTitle}>
+        <Section id="projects" title={copy.projectsTitle} command="$ ls -la ./projects">
           <p className="section-intro">{copy.projectsIntro}</p>
           <div className="project-grid">
             {projects.map((project) => (
@@ -200,7 +206,7 @@ function App() {
           </div>
         </Section>
 
-        <Section id="publications" title={copy.publicationsTitle}>
+        <Section id="publications" title={copy.publicationsTitle} command="$ open publications/">
           <article className="publication-card">
             <span className="eyebrow">IPSJ 2023</span>
             <h3>{copy.publication.title}</h3>
@@ -214,13 +220,13 @@ function App() {
           </article>
         </Section>
 
-        <Section id="awards" title={copy.awardsTitle}>
+        <Section id="awards" title={copy.awardsTitle} command="$ sort awards.log">
           <div className="achievement-grid">
             {copy.awards.map((award) => <div className="achievement" key={award}>{award}</div>)}
           </div>
         </Section>
 
-        <Section id="certifications" title={copy.certificationsTitle}>
+        <Section id="certifications" title={copy.certificationsTitle} command="$ ls -la ./certs">
           <div className="achievement-grid certifications">
             {copy.certifications.map((certification) => <div className="achievement" key={certification}>{certification}</div>)}
           </div>
