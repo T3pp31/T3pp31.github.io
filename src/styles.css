@@ -957,6 +957,25 @@ footer a:hover::after {
   }
 }
 
+@media print {
+  .reveal,
+  .reveal .section-heading,
+  .reveal .timeline-item,
+  .reveal .project-card,
+  .reveal .achievement,
+  .reveal .stat-card,
+  .reveal .skill-cloud span,
+  .reveal .card-list .glass-card,
+  .reveal .education-card,
+  .reveal .cve-card,
+  .reveal .publication-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
