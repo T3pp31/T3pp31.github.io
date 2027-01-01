@@ -27,6 +27,7 @@ html {
 
 body {
   margin: 0;
+  padding-bottom: 1.65rem;
   color: var(--text);
   background: var(--bg);
   min-height: 100vh;
@@ -64,11 +65,16 @@ select {
 }
 
 .status-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.28rem 4vw;
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
   color: var(--accent-dim);
   background: #080a0c;
   font-size: 0.66rem;
@@ -76,6 +82,13 @@ select {
   letter-spacing: 0.08em;
   line-height: 1.4;
   white-space: nowrap;
+}
+
+.status-section {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--accent);
+  text-overflow: ellipsis;
 }
 
 .site-header {
@@ -884,8 +897,64 @@ footer a:hover::after {
 }
 
 .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 180ms ease-out, transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
   opacity: 1;
   transform: none;
+}
+
+.reveal .section-heading {
+  transform: translateX(-10px);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1) 90ms;
+}
+
+.reveal.visible .section-heading {
+  transform: none;
+}
+
+.reveal.visible .command-label {
+  animation: terminal-type 480ms steps(14, end) both;
+}
+
+.reveal .timeline-item,
+.reveal .project-card,
+.reveal .achievement,
+.reveal .stat-card,
+.reveal .skill-cloud span,
+.reveal .card-list .glass-card,
+.reveal .education-card,
+.reveal .cve-card,
+.reveal .publication-card {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 180ms ease-out, transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(80ms + var(--stagger, 0ms));
+}
+
+.reveal.visible .timeline-item,
+.reveal.visible .project-card,
+.reveal.visible .achievement,
+.reveal.visible .stat-card,
+.reveal.visible .skill-cloud span,
+.reveal.visible .card-list .glass-card,
+.reveal.visible .education-card,
+.reveal.visible .cve-card,
+.reveal.visible .publication-card {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes terminal-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -904,6 +973,23 @@ footer a:hover::after {
 
   .hero-cursor {
     animation: none;
+  }
+
+  .reveal,
+  .reveal .section-heading,
+  .reveal .timeline-item,
+  .reveal .project-card,
+  .reveal .achievement,
+  .reveal .stat-card,
+  .reveal .skill-cloud span,
+  .reveal .card-list .glass-card,
+  .reveal .education-card,
+  .reveal .cve-card,
+  .reveal .publication-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -934,6 +1020,10 @@ footer a:hover::after {
   .two-column,
   .section {
     grid-template-columns: 1fr;
+  }
+
+  .section {
+    scroll-margin-top: 7.5rem;
   }
 
   .hero {
@@ -999,6 +1089,10 @@ footer a:hover::after {
     padding-right: 0.75rem;
     padding-left: 0.75rem;
     font-size: 0.58rem;
+  }
+
+  .status-bar > span:first-child {
+    display: none;
   }
 
   main,

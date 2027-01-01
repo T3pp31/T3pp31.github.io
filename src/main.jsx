@@ -39,6 +39,7 @@ function Section({ id, eyebrow, command, title, children, className = '' }) {
 
 function App() {
   const [lang, setLang] = useState(readStoredLanguage);
+  const [activeSection, setActiveSection] = useState('about');
   const copy = content[lang];
 
   useEffect(() => {
@@ -47,18 +48,40 @@ function App() {
   }, [lang]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
+    document.querySelectorAll('.timeline, .project-grid, .achievement-grid, .stats-grid, .skill-cloud, .card-list').forEach((group) => {
+      Array.from(group.children).forEach((element, index) => {
+        element.style.setProperty('--stagger', `${Math.min(index, 10) * 34}ms`);
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(
       (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('visible')),
-      { threshold: 0.12 },
+      { threshold: 0.04 },
     );
-    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+
+    const updateActiveSection = () => {
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+      const current = sections.reduce(
+        (active, section) => (section.getBoundingClientRect().top <= window.innerHeight * 0.38 ? section.id : active),
+        sections[0]?.id || 'about',
+      );
+      setActiveSection(current);
+    };
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+
+    return () => {
+      revealObserver.disconnect();
+      window.removeEventListener('scroll', updateActiveSection);
+    };
   }, []);
 
   return (
     <>
       <div className="status-bar" aria-hidden="true">
         <span>PORTFOLIO // UTF-8</span>
+        <span className="status-section">SECTION: {activeSection.toUpperCase().replaceAll('-', '_')}</span>
         <span>STATUS: ONLINE</span>
       </div>
       <header className="site-header">
