@@ -8,6 +8,12 @@ import './styles.css';
 
 const navIds = ['about', 'experience', 'security', 'projects', 'awards'];
 const storageKey = 'portfolio-lang';
+const maxStaggerIndex = 10;
+const staggerStepMs = 34;
+
+function staggerStyle(index) {
+  return { '--stagger': `${Math.min(index, maxStaggerIndex) * staggerStepMs}ms` };
+}
 
 function readStoredLanguage() {
   try {
@@ -48,32 +54,42 @@ function App() {
   }, [lang]);
 
   useEffect(() => {
-    document.querySelectorAll('.timeline, .project-grid, .achievement-grid, .stats-grid, .skill-cloud, .card-list').forEach((group) => {
-      Array.from(group.children).forEach((element, index) => {
-        element.style.setProperty('--stagger', `${Math.min(index, 10) * 34}ms`);
-      });
-    });
-
     const revealObserver = new IntersectionObserver(
       (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('visible')),
       { threshold: 0.04 },
     );
     document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
 
+    const statusSections = Array.from(document.querySelectorAll('main > section[id]'));
+    let animationFrame = 0;
     const updateActiveSection = () => {
-      const sections = Array.from(document.querySelectorAll('main section[id]'));
-      const current = sections.reduce(
-        (active, section) => (section.getBoundingClientRect().top <= window.innerHeight * 0.38 ? section.id : active),
-        sections[0]?.id || 'about',
-      );
+      const activationLine = window.innerHeight * 0.38;
+      let current = statusSections[0]?.id || 'about';
+      for (const section of statusSections) {
+        if (section.getBoundingClientRect().top > activationLine) break;
+        current = section.id;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = statusSections[statusSections.length - 1]?.id || current;
+      }
       setActiveSection(current);
     };
+    const queueActiveSectionUpdate = () => {
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(() => {
+        animationFrame = 0;
+        updateActiveSection();
+      });
+    };
     updateActiveSection();
-    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('scroll', queueActiveSectionUpdate, { passive: true });
+    window.addEventListener('resize', queueActiveSectionUpdate);
 
     return () => {
       revealObserver.disconnect();
-      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('scroll', queueActiveSectionUpdate);
+      window.removeEventListener('resize', queueActiveSectionUpdate);
+      if (animationFrame) window.cancelAnimationFrame(animationFrame);
     };
   }, []);
 
@@ -81,7 +97,7 @@ function App() {
     <>
       <div className="status-bar" aria-hidden="true">
         <span>PORTFOLIO // UTF-8</span>
-        <span className="status-section">SECTION: {activeSection.toUpperCase().replaceAll('-', '_')}</span>
+        <span className="status-section">SECTION: {activeSection.toUpperCase().replace(/-/g, '_')}</span>
         <span>STATUS: ONLINE</span>
       </div>
       <header className="site-header">
@@ -129,8 +145,8 @@ function App() {
         </section>
 
         <section className="stats-grid reveal">
-          {copy.stats.map(([value, label]) => (
-            <div className="stat-card" key={label}>
+          {copy.stats.map(([value, label], index) => (
+            <div className="stat-card reveal-item" style={staggerStyle(index)} key={label}>
               <strong>{value}</strong>
               <span>{label}</span>
             </div>
@@ -140,20 +156,20 @@ function App() {
         <div className="two-column">
           <Section id="dreams" title={copy.dreamsTitle} command="$ cat dreams.txt">
             <div className="card-list">
-              {copy.dreams.map((item) => <p className="glass-card" key={item}>{item}</p>)}
+              {copy.dreams.map((item, index) => <p className="glass-card reveal-item" style={staggerStyle(index)} key={item}>{item}</p>)}
             </div>
           </Section>
           <Section id="goals" title={copy.goalsTitle} command="$ cat goals.txt">
             <div className="card-list">
-              {copy.goals.map((item) => <p className="glass-card accent" key={item}>{item}</p>)}
+              {copy.goals.map((item, index) => <p className="glass-card accent reveal-item" style={staggerStyle(index)} key={item}>{item}</p>)}
             </div>
           </Section>
         </div>
 
         <Section id="experience" title={copy.experienceTitle} command="// experience">
           <div className="timeline">
-            {copy.experience.map((job) => (
-              <article className="timeline-item" key={`${job.company}-${job.date}`}>
+            {copy.experience.map((job, index) => (
+              <article className="timeline-item reveal-item" style={staggerStyle(index)} key={`${job.company}-${job.date}`}>
                 <span className="timeline-date">{job.date}</span>
                 <div>
                   <h3>{job.company}</h3>
@@ -168,7 +184,7 @@ function App() {
         </Section>
 
         <Section id="education" title={copy.educationTitle} command="$ cat education.log">
-          <div className="glass-card education-card">
+          <div className="glass-card education-card reveal-item" style={staggerStyle(0)}>
             <div>
               <h3>{copy.education.school}</h3>
               <p>{copy.education.degree}</p>
@@ -180,15 +196,15 @@ function App() {
 
         <Section id="skills" title={copy.skillsTitle} eyebrow={copy.skillsSubtitle} command="$ cat skills.json">
           <div className="skill-cloud">
-            {skills.map((skill) => <span key={skill}>{skill}</span>)}
+            {skills.map((skill, index) => <span className="reveal-item" style={staggerStyle(index)} key={skill}>{skill}</span>)}
           </div>
         </Section>
 
         <Section id="libraries" title={copy.librariesTitle} command="$ ls -la ./oss">
           <p className="section-intro">{copy.librariesIntro}</p>
           <div className="project-grid compact">
-            {copy.libraries.map(([name, desc, url]) => (
-              <a className="project-card" href={url} target="_blank" rel="noreferrer" key={name}>
+            {copy.libraries.map(([name, desc, url], index) => (
+              <a className="project-card reveal-item" style={staggerStyle(index)} href={url} target="_blank" rel="noreferrer" key={name}>
                 <span>OSS</span>
                 <h3>{name}</h3>
                 <p>{desc}</p>
@@ -199,8 +215,8 @@ function App() {
 
         <Section id="security" title={copy.securityTitle} command="$ grep CVE ./security.log">
           <p className="section-intro">{copy.securityIntro}</p>
-          {cves.map((cve) => (
-            <article className="cve-card" key={cve.id}>
+          {cves.map((cve, index) => (
+            <article className="cve-card reveal-item" style={staggerStyle(index)} key={cve.id}>
               <div className="cve-header">
                 <div>
                   <span className="cve-id">{cve.id}</span>
@@ -219,8 +235,8 @@ function App() {
         <Section id="projects" title={copy.projectsTitle} command="$ ls -la ./projects">
           <p className="section-intro">{copy.projectsIntro}</p>
           <div className="project-grid">
-            {projects.map((project) => (
-              <a className="project-card" href={project.url} target="_blank" rel="noreferrer" key={project.name}>
+            {projects.map((project, index) => (
+              <a className="project-card reveal-item" style={staggerStyle(index)} href={project.url} target="_blank" rel="noreferrer" key={project.name}>
                 <span>Project</span>
                 <h3>{project.name}</h3>
                 <p>{project.description[lang]}</p>
@@ -230,7 +246,7 @@ function App() {
         </Section>
 
         <Section id="publications" title={copy.publicationsTitle} command="$ open publications/">
-          <article className="publication-card">
+          <article className="publication-card reveal-item" style={staggerStyle(0)}>
             <span className="eyebrow">IPSJ 2023</span>
             <h3>{copy.publication.title}</h3>
             <p className="authors">{copy.publication.authors}</p>
@@ -245,13 +261,13 @@ function App() {
 
         <Section id="awards" title={copy.awardsTitle} command="$ sort awards.log">
           <div className="achievement-grid">
-            {copy.awards.map((award) => <div className="achievement" key={award}>{award}</div>)}
+            {copy.awards.map((award, index) => <div className="achievement reveal-item" style={staggerStyle(index)} key={award}>{award}</div>)}
           </div>
         </Section>
 
         <Section id="certifications" title={copy.certificationsTitle} command="$ ls -la ./certs">
           <div className="achievement-grid certifications">
-            {copy.certifications.map((certification) => <div className="achievement" key={certification}>{certification}</div>)}
+            {copy.certifications.map((certification, index) => <div className="achievement reveal-item" style={staggerStyle(index)} key={certification}>{certification}</div>)}
           </div>
         </Section>
       </main>

@@ -920,30 +920,18 @@ footer a:hover::after {
   animation: terminal-type 480ms steps(14, end) both;
 }
 
-.reveal .timeline-item,
-.reveal .project-card,
-.reveal .achievement,
-.reveal .stat-card,
-.reveal .skill-cloud span,
-.reveal .card-list .glass-card,
-.reveal .education-card,
-.reveal .cve-card,
-.reveal .publication-card {
+.reveal .reveal-item {
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 180ms ease-out, transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(80ms + var(--stagger, 0ms));
+  transition:
+    opacity 180ms ease-out calc(80ms + var(--stagger, 0ms)),
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1) calc(80ms + var(--stagger, 0ms)),
+    color 80ms linear 0ms,
+    background-color 80ms linear 0ms,
+    border-color 80ms linear 0ms;
 }
 
-.reveal.visible .timeline-item,
-.reveal.visible .project-card,
-.reveal.visible .achievement,
-.reveal.visible .stat-card,
-.reveal.visible .skill-cloud span,
-.reveal.visible .card-list .glass-card,
-.reveal.visible .education-card,
-.reveal.visible .cve-card,
-.reveal.visible .publication-card {
+.reveal.visible .reveal-item {
   opacity: 1;
   transform: none;
 }
@@ -960,15 +948,7 @@ footer a:hover::after {
 @media print {
   .reveal,
   .reveal .section-heading,
-  .reveal .timeline-item,
-  .reveal .project-card,
-  .reveal .achievement,
-  .reveal .stat-card,
-  .reveal .skill-cloud span,
-  .reveal .card-list .glass-card,
-  .reveal .education-card,
-  .reveal .cve-card,
-  .reveal .publication-card {
+  .reveal .reveal-item {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -996,15 +976,7 @@ footer a:hover::after {
 
   .reveal,
   .reveal .section-heading,
-  .reveal .timeline-item,
-  .reveal .project-card,
-  .reveal .achievement,
-  .reveal .stat-card,
-  .reveal .skill-cloud span,
-  .reveal .card-list .glass-card,
-  .reveal .education-card,
-  .reveal .cve-card,
-  .reveal .publication-card {
+  .reveal .reveal-item {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
