@@ -144,7 +144,7 @@ function App() {
         <button
           type="button"
           className="motion-toggle"
-          aria-pressed={backgroundPaused}
+          aria-pressed={!backgroundPaused}
           onClick={() => setBackgroundPaused((paused) => !paused)}
         >
           BG MOTION: {backgroundPaused ? 'OFF' : 'ON'}
