@@ -30,15 +30,21 @@ function storeLanguage(lang) {
   } catch {}
 }
 
+const terminalStreamCount = 5;
+const terminalRepeatCount = 12;
+const terminalProjectNames = projects.slice(0, 3).map((project) => `${project.name}/`).join(' ');
+const terminalSkillNames = skills.slice(0, 4).map((skill) => `"${skill.toLowerCase()}"`).join(', ');
+const terminalCveId = cves[0]?.id || 'no_cve_found';
+
 const terminalLog = [
   '$ whoami',
   '> teppei_fukutomi',
   '$ ls -la ./projects',
-  '> DockBridge/ Transnote/ AgentRedTeaming/',
+  `> ${terminalProjectNames}`,
   '$ cat skills.json',
-  '> ["python", "rust", "aws", "typescript"]',
+  `> [${terminalSkillNames}]`,
   '$ grep CVE ./security.log',
-  '> CVE-2026-75601',
+  `> ${terminalCveId}`,
   '$ cargo build --release',
   '> build finished',
   '$ python train.py --fold 0',
@@ -50,17 +56,18 @@ const terminalLog = [
 function TerminalBackground({ paused }) {
   return (
     <div className={`terminal-background${paused ? ' paused' : ''}`} aria-hidden="true">
-      {Array.from({ length: 7 }, (_, streamIndex) => {
+      {Array.from({ length: terminalStreamCount }, (_, streamIndex) => {
         const rotated = [...terminalLog.slice(streamIndex * 2), ...terminalLog.slice(0, streamIndex * 2)];
-        const text = Array.from({ length: 8 }, () => rotated).flat().join('\n');
+        const text = Array.from({ length: terminalRepeatCount }, () => rotated).flat().join('\n');
         return (
           <pre
             className="terminal-stream"
             style={{
-              '--stream-left': `${2 + streamIndex * 14}%`,
+              '--stream-left': `${4 + streamIndex * 18}%`,
               '--stream-duration': `${34 + streamIndex * 5}s`,
               '--stream-delay': `${streamIndex * -6}s`,
               '--stream-opacity': 0.2 - (streamIndex % 3) * 0.035,
+              '--stream-shift': `${100 / terminalRepeatCount}%`,
             }}
             key={streamIndex}
             data-text={text}
@@ -139,8 +146,8 @@ function App() {
     <>
       <TerminalBackground paused={backgroundPaused} />
       <div className="status-bar">
-        <span>PORTFOLIO // UTF-8</span>
-        <span className="status-section">SECTION: {activeSection.toUpperCase().replace(/-/g, '_')}</span>
+        <span aria-hidden="true">PORTFOLIO // UTF-8</span>
+        <span className="status-section" aria-hidden="true">SECTION: {activeSection.toUpperCase().replace(/-/g, '_')}</span>
         <button
           type="button"
           className="motion-toggle"
@@ -149,7 +156,7 @@ function App() {
         >
           BG MOTION: {backgroundPaused ? 'OFF' : 'ON'}
         </button>
-        <span>STATUS: ONLINE</span>
+        <span aria-hidden="true">STATUS: ONLINE</span>
       </div>
       <header className="site-header">
         <a href="#about" className="brand">T3pp31</a>

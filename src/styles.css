@@ -9,8 +9,10 @@
   --line-strong: #30363d;
   --accent: #00ff9c;
   --accent-dim: #00c87a;
-  --accent-soft: rgba(0, 255, 156, 0.12);
-  --accent-faint: rgba(0, 255, 156, 0.06);
+  --accent-rgb: 0, 255, 156;
+  --bg-rgb: 10, 12, 14;
+  --accent-soft: rgba(var(--accent-rgb), 0.12);
+  --accent-faint: rgba(var(--accent-rgb), 0.06);
   font-family: 'JetBrains Mono', 'Noto Sans JP', 'BIZ UDGothic', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: dark;
 }
@@ -132,8 +134,8 @@ select {
   overflow: hidden;
   pointer-events: none;
   background:
-    linear-gradient(rgba(0, 255, 156, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 255, 156, 0.014) 1px, transparent 1px);
+    linear-gradient(rgba(var(--accent-rgb), 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.014) 1px, transparent 1px);
   background-size: 100% 4px, 4px 100%;
 }
 
@@ -145,7 +147,7 @@ select {
   left: 0;
   z-index: 2;
   height: 12rem;
-  background: linear-gradient(to bottom, transparent, rgba(0, 255, 156, 0.04), transparent);
+  background: linear-gradient(to bottom, transparent, rgba(var(--accent-rgb), 0.04), transparent);
   animation: terminal-scan 11s linear infinite;
 }
 
@@ -154,12 +156,12 @@ select {
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: linear-gradient(90deg, rgba(10, 12, 14, 0.2), rgba(10, 12, 14, 0.78) 18%, rgba(10, 12, 14, 0.82) 82%, rgba(10, 12, 14, 0.2));
+  background: linear-gradient(90deg, rgba(var(--bg-rgb), 0.2), rgba(var(--bg-rgb), 0.78) 18%, rgba(var(--bg-rgb), 0.82) 82%, rgba(var(--bg-rgb), 0.2));
 }
 
 .terminal-stream {
   position: absolute;
-  top: -32vh;
+  top: -10vh;
   left: var(--stream-left);
   z-index: 1;
   margin: 0;
@@ -173,6 +175,9 @@ select {
   white-space: pre;
   animation: terminal-drift var(--stream-duration) linear infinite;
   animation-delay: var(--stream-delay);
+}
+
+.terminal-background:not(.paused) .terminal-stream {
   will-change: transform;
 }
 
@@ -185,9 +190,13 @@ select {
   animation-play-state: paused;
 }
 
+.terminal-background.paused .terminal-stream {
+  will-change: auto;
+}
+
 @keyframes terminal-drift {
   to {
-    transform: translate3d(0, -12.5%, 0);
+    transform: translate3d(0, calc(var(--stream-shift) * -1), 0);
   }
 }
 
@@ -1084,6 +1093,10 @@ footer a:hover::after {
   .terminal-background::before,
   .terminal-stream {
     animation: none;
+  }
+
+  .terminal-stream {
+    will-change: auto;
   }
 
   .motion-toggle {
