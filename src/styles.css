@@ -91,6 +91,40 @@ select {
   text-overflow: ellipsis;
 }
 
+.motion-toggle {
+  border: 1px solid var(--line-strong);
+  padding: 0 0.35rem;
+  color: var(--accent-dim);
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: color 80ms linear, background-color 80ms linear, border-color 80ms linear;
+}
+
+.motion-toggle::before {
+  content: '[';
+  margin-right: 0.25rem;
+  color: var(--faint);
+}
+
+.motion-toggle::after {
+  content: ']';
+  margin-left: 0.25rem;
+  color: var(--faint);
+}
+
+.motion-toggle:hover {
+  color: var(--bg);
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.motion-toggle:hover::before,
+.motion-toggle:hover::after {
+  color: var(--bg);
+}
+
 .terminal-background {
   position: fixed;
   inset: 0;
@@ -140,6 +174,15 @@ select {
   animation: terminal-drift var(--stream-duration) linear infinite;
   animation-delay: var(--stream-delay);
   will-change: transform;
+}
+
+.terminal-stream::before {
+  content: attr(data-text);
+}
+
+.terminal-background.paused::before,
+.terminal-background.paused .terminal-stream {
+  animation-play-state: paused;
 }
 
 @keyframes terminal-drift {
@@ -1043,6 +1086,10 @@ footer a:hover::after {
     animation: none;
   }
 
+  .motion-toggle {
+    display: none;
+  }
+
   .reveal,
   .reveal .section-heading,
   .reveal .reveal-item {
@@ -1161,7 +1208,8 @@ footer a:hover::after {
     font-size: 0.58rem;
   }
 
-  .status-bar > span:first-child {
+  .status-bar > span:first-child,
+  .status-bar > span:last-child {
     display: none;
   }
 

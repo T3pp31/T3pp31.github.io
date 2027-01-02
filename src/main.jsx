@@ -47,9 +47,9 @@ const terminalLog = [
   '> ready',
 ];
 
-function TerminalBackground() {
+function TerminalBackground({ paused }) {
   return (
-    <div className="terminal-background" aria-hidden="true">
+    <div className={`terminal-background${paused ? ' paused' : ''}`} aria-hidden="true">
       {Array.from({ length: 7 }, (_, streamIndex) => {
         const rotated = [...terminalLog.slice(streamIndex * 2), ...terminalLog.slice(0, streamIndex * 2)];
         const text = Array.from({ length: 8 }, () => rotated).flat().join('\n');
@@ -63,7 +63,8 @@ function TerminalBackground() {
               '--stream-opacity': 0.2 - (streamIndex % 3) * 0.035,
             }}
             key={streamIndex}
-          >{text}</pre>
+            data-text={text}
+          />
         );
       })}
     </div>
@@ -86,6 +87,7 @@ function Section({ id, eyebrow, command, title, children, className = '' }) {
 function App() {
   const [lang, setLang] = useState(readStoredLanguage);
   const [activeSection, setActiveSection] = useState('about');
+  const [backgroundPaused, setBackgroundPaused] = useState(false);
   const copy = content[lang];
 
   useEffect(() => {
@@ -135,10 +137,19 @@ function App() {
 
   return (
     <>
-      <TerminalBackground />
-      <div className="status-bar" aria-hidden="true">
+      <TerminalBackground paused={backgroundPaused} />
+      <div className="status-bar">
         <span>PORTFOLIO // UTF-8</span>
         <span className="status-section">SECTION: {activeSection.toUpperCase().replace(/-/g, '_')}</span>
+        <button
+          type="button"
+          className="motion-toggle"
+          aria-pressed={backgroundPaused}
+          aria-label={backgroundPaused ? '背景アニメーションを再生' : '背景アニメーションを停止'}
+          onClick={() => setBackgroundPaused((paused) => !paused)}
+        >
+          BG: {backgroundPaused ? 'OFF' : 'ON'}
+        </button>
         <span>STATUS: ONLINE</span>
       </div>
       <header className="site-header">
