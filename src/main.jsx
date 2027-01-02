@@ -30,6 +30,46 @@ function storeLanguage(lang) {
   } catch {}
 }
 
+const terminalLog = [
+  '$ whoami',
+  '> teppei_fukutomi',
+  '$ ls -la ./projects',
+  '> DockBridge/ Transnote/ AgentRedTeaming/',
+  '$ cat skills.json',
+  '> ["python", "rust", "aws", "typescript"]',
+  '$ grep CVE ./security.log',
+  '> CVE-2026-75601',
+  '$ cargo build --release',
+  '> build finished',
+  '$ python train.py --fold 0',
+  '> validation complete',
+  '$ git status --short',
+  '> ready',
+];
+
+function TerminalBackground() {
+  return (
+    <div className="terminal-background" aria-hidden="true">
+      {Array.from({ length: 7 }, (_, streamIndex) => {
+        const rotated = [...terminalLog.slice(streamIndex * 2), ...terminalLog.slice(0, streamIndex * 2)];
+        const text = Array.from({ length: 8 }, () => rotated).flat().join('\n');
+        return (
+          <pre
+            className="terminal-stream"
+            style={{
+              '--stream-left': `${2 + streamIndex * 14}%`,
+              '--stream-duration': `${34 + streamIndex * 5}s`,
+              '--stream-delay': `${streamIndex * -6}s`,
+              '--stream-opacity': 0.2 - (streamIndex % 3) * 0.035,
+            }}
+            key={streamIndex}
+          >{text}</pre>
+        );
+      })}
+    </div>
+  );
+}
+
 function Section({ id, eyebrow, command, title, children, className = '' }) {
   return (
     <section id={id} className={`section reveal ${className}`}>
@@ -95,6 +135,7 @@ function App() {
 
   return (
     <>
+      <TerminalBackground />
       <div className="status-bar" aria-hidden="true">
         <span>PORTFOLIO // UTF-8</span>
         <span className="status-section">SECTION: {activeSection.toUpperCase().replace(/-/g, '_')}</span>
