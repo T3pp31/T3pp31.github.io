@@ -145,10 +145,9 @@ function App() {
           type="button"
           className="motion-toggle"
           aria-pressed={backgroundPaused}
-          aria-label={backgroundPaused ? '背景アニメーションを再生' : '背景アニメーションを停止'}
           onClick={() => setBackgroundPaused((paused) => !paused)}
         >
-          BG: {backgroundPaused ? 'OFF' : 'ON'}
+          BG MOTION: {backgroundPaused ? 'OFF' : 'ON'}
         </button>
         <span>STATUS: ONLINE</span>
       </div>
